@@ -50,8 +50,9 @@ export function toWords(number: number, asOrdinal: boolean): string {
     return asOrdinal ? makeOrdinal(words) : words;
 }
 
-function generateWords(number: number): string {
-    let [remainder, word, words] = arguments[1];
+function generateWords(number: number, words?: string[]): string {
+    let remainder: number = 0;
+    let word: string = '';
 
     // We’re done
     if (number === 0) {
@@ -69,11 +70,11 @@ function generateWords(number: number): string {
 
     if (number < 20) {
         remainder = 0;
-        word = LESS_THAN_TWENTY[number];
+        word = LESS_THAN_TWENTY[number]!;
 
     } else if (number < Numbers.ONE_HUNDRED) {
         remainder = number % Numbers.TEN;
-        word = TENTHS_LESS_THAN_HUNDRED[Math.floor(number / Numbers.TEN)];
+        word = TENTHS_LESS_THAN_HUNDRED[Math.floor(number / Numbers.TEN)]!;
         // In case of remainder, we need to handle it here to be able to add the “-”
         if (remainder) {
             word += '-' + LESS_THAN_TWENTY[remainder];
@@ -107,6 +108,6 @@ function generateWords(number: number): string {
     }
 
     words.push(word);
-    return words;
+    return generateWords(remainder, words)
 }
 
