@@ -33,7 +33,7 @@ const TENTHS_LESS_THAN_HUNDRED: readonly string[] = [
  * @returns {string}
  */
 
-export function toWords(number: number, asOrdinal: boolean): string {
+export function toWords(number: number, asOrdinal?: boolean): string {
     let words: string;
 
     if (!isFinite(number)) {
