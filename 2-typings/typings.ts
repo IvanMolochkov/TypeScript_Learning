@@ -1,4 +1,4 @@
-// я сделал
+// исправил
 function makeOrdinal(words: string): string {return "words"}
 function isFinite(num: number): boolean {return true}
 function isSafeNumber(num: number): boolean {return true}
